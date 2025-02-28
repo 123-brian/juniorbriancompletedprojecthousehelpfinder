@@ -1,0 +1,153 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<div class="container mt-5">
+
+    <!-- Dashboard Title Based on User Role -->
+    <div class="d-flex justify-content-between align-items-center">
+        <h2 class="mb-4">Dashboard - {{ user.userprofile.user_type|title }}</h2>
+    </div>
+
+
+    
+
+    <!-- EMPLOYER DASHBOARD -->
+    {% if user.userprofile.user_type == 'employer' %}
+    <div class="card shadow p-4 mb-4">
+        <h3>Manage Job Listings</h3>
+        <button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#postJobModal">Post a Job</button>
+
+        <!-- Display Employer's Job Listings -->
+        <div class="row">
+            {% for job in jobs %}
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ job.title }}</h5>
+                        <p class="card-text"><strong>Location:</strong> {{ job.location }}<br>
+                            <strong>Salary:</strong> ${{ job.salary }}</p>
+                        <a href="{% url 'job_detail' job.id %}" class="btn btn-primary">View Applicants</a>
+                        <button class="btn btn-warning" onclick="editJob('{{ job.id }}')">Edit</button>
+                        <button class="btn btn-danger" onclick="deleteJob('{{ job.id }}')">Delete</button>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No jobs posted yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Househelp Listings for Employers -->
+    <div class="card shadow p-4 mb-4">
+        <h3>Available Househelps</h3>
+        <div class="row">
+            {% for profile in househelps %}
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ profile.user.username }}</h5>
+                        <p class="card-text">
+                            <strong>Skills:</strong> {{ profile.househelpprofile.skills }}<br>
+                            <strong>Experience:</strong> {{ profile.househelpprofile.experience }} years<br>
+                            <strong>Availability:</strong> {{ profile.househelpprofile.availability }}<br>
+                            <strong>Expected Salary:</strong> ${{ profile.househelpprofile.expected_salary }}
+                        </p>
+                        <button class="btn btn-primary" onclick="contactUser('{{ profile.user.email }}')">Contact</button>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No househelps available.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% endif %}
+
+    <!-- HOUSEHELP DASHBOARD -->
+    {% if user.userprofile.user_type == 'househelp' %}
+    <div class="card shadow p-4 mb-4">
+        <h3>Available Jobs</h3>
+        <div class="row">
+            {% for job in jobs %}
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ job.title }}</h5>
+                        <p class="card-text">
+                            <strong>Location:</strong> {{ job.location }}<br>
+                            <strong>Salary:</strong> ${{ job.salary }}</p>
+                            <button class="btn btn-primary" onclick="applyForJob('{{ job.id }}')">Apply</button>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No jobs available at the moment.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Application Status -->
+    <div class="card shadow p-4 mb-4">
+        <h3>My Applications</h3>
+        <ul class="list-group">
+            {% for application in applications %}
+            <li class="list-group-item">
+                {{ application.job.title }} - <strong>Status:</strong> {{ application.status }}
+            </li>
+            {% empty %}
+            <p>You have not applied for any jobs yet.</p>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Job Posting Modal (For Employers) -->
+<div class="modal fade" id="postJobModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Post a Job</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="jobPostForm">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Job Title</label>
+                        <input type="text" class="form-control" id="title" name="title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" class="form-control" id="location" name="location" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="salary" class="form-label">Salary</label>
+                        <input type="number" class="form-control" id="salary" name="salary" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Post Job</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function applyForJob(jobId) {
+    fetch(`/apply-job/${jobId}/`, { method: "POST", headers: { "X-CSRFToken": document.querySelector("[name=csrfmiddlewaretoken]").value }})
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) alert("Application submitted!");
+        else alert("Error applying for job.");
+    });
+}
+
+function deleteJob(jobId) {
+    if (confirm("Are you sure you want to delete this job?")) {
+        fetch(`/delete-job/${jobId}/`, { method: "DELETE", headers: { "X-CSRFToken": document.querySelector("[name=csrfmiddlewaretoken]").value }})
+        .then(() => window.location.reload());
+    }
+}
+</script>
+{% endblock %}

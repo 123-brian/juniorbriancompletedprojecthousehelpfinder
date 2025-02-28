@@ -1,0 +1,57 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Verified Applicants for "{{ job.job_description }}"</h2>
+    <p class="text-center"><strong>Location:</strong> {{ job.location }} | <strong>Salary:</strong> Ksh{{ job.offered_salary }}</p>
+
+    <!-- Back Button -->
+    <div class="mb-3">
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    {% if verified_applications %}
+    <div class="row">
+        {% for application in verified_applications %}
+        <div class="col-md-6 mb-4">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title">{{ application.househelp.user.username }}</h5>
+                    <p><strong>Phone Number:</strong> {{ application.househelp.phone }}</p>
+                    <p><strong>Skills:</strong> {{ application.househelp.househelpprofile.skills }}</p>
+                    <p><strong>Experience:</strong> {{ application.househelp.househelpprofile.experience }} years</p>
+                    <p><strong>Application Status:</strong> <span class="badge bg-success">{{ application.status }}</span></p>
+
+                    <!-- View Resume & Cover Letter -->
+                    <p>
+                        <strong>Resume:</strong> 
+                        {% if application.resume %}
+                            <a href="{{ application.resume.url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-file-alt"></i> View Resume
+                            </a>
+                        {% else %}
+                            <span class="text-muted">No resume uploaded</span>
+                        {% endif %}
+                    </p>
+                    <p>
+                        <strong>Cover Letter:</strong> 
+                        {% if application.coverletter %}
+                            <a href="{{ application.coverletter.url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-file-alt"></i> View Cover Letter
+                            </a>
+                        {% else %}
+                            <span class="text-muted">No cover letter uploaded</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-center text-muted">No verified applicants for this job yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

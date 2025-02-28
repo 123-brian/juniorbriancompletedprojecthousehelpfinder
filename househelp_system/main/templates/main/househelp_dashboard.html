@@ -1,0 +1,92 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">🏡 Househelp Dashboard</h2>
+
+    <!-- Notification Bell for Job Application Status Updates -->
+    <div class="mb-4 text-end">
+        <a href="{% url 'view_applications' %}" class="btn btn-warning position-relative">
+            <i class="fas fa-bell"></i> Application Status 
+            {% if unseen_notifications > 0 %}
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    {{ unseen_notifications }}
+                </span>
+            {% endif %}
+        </a>
+    </div>
+
+    <!-- Flash Messages -->
+    {% if messages %}
+    <div class="mt-3">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show custom-alert d-flex align-items-center" role="alert">
+                {% if 'success' in message.tags %}
+                    <i class="bi bi-check-circle-fill me-2 text-success"></i>
+                {% elif 'danger' in message.tags %}
+                    <i class="bi bi-x-circle-fill me-2 text-danger"></i>
+                {% elif 'warning' in message.tags %}
+                    <i class="bi bi-exclamation-triangle-fill me-2 text-warning"></i>
+                {% elif 'info' in message.tags %}
+                    <i class="bi bi-info-circle-fill me-2 text-info"></i>
+                {% endif %}
+                <span>{{ message }}</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Job Search Bar -->
+    <div class="input-group mb-4">
+        <input type="text" id="searchJobs" class="form-control" placeholder="🔍 Search for jobs..." onkeyup="filterJobs()">
+    </div>
+
+    <!-- Available Jobs Section -->
+    <div class="card shadow p-4 mb-4">
+        <h3 class="mb-3">📌 Available Jobs</h3>
+        <div class="row" id="jobList">
+            {% for job in approved_job_postings %}  
+            <div class="col-md-4 mb-3 job-item">
+                <div class="card shadow-lg">
+                    <div class="card-body">
+                        <h5>📍 {{ job.location }}</h5>
+                        <p><strong>💼 Job:</strong> {{ job.job_description }}</p>
+                        <p><strong>💰 Salary:</strong> Ksh{{ job.offered_salary }}</p>
+                        <p><strong>👤 Employer:</strong> {{ job.employer.user.username }}</p>
+                        <a href="{% url 'apply_job' job.id %}" class="btn btn-primary w-100">Apply Now 🚀</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center">No jobs available at the moment.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for Auto-Dismiss Messages & Search Filtering -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // Auto-dismiss messages after 5 seconds
+    setTimeout(function () {
+        let alerts = document.querySelectorAll('.custom-alert');
+        alerts.forEach(alert => {
+            let bsAlert = new bootstrap.Alert(alert);
+            bsAlert.close();
+        });
+    }, 5000);
+
+    // Job Search Functionality
+    window.filterJobs = function () {
+        let input = document.getElementById("searchJobs").value.toLowerCase();
+        let jobItems = document.querySelectorAll(".job-item");
+
+        jobItems.forEach(job => {
+            let text = job.innerText.toLowerCase();
+            job.style.display = text.includes(input) ? "block" : "none";
+        });
+    }
+});
+</script>
+
+{% endblock %}

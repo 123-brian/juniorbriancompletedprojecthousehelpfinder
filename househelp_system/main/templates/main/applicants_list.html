@@ -1,0 +1,20 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Job Applications</h2>
+
+    {% if applications %}
+        <ul class="list-group">
+            {% for application in applications %}
+                <li class="list-group-item">
+                    <strong>{{ application.househelp.user.username }}</strong> applied for 
+                    <strong>{{ application.job.job_description }}</strong>.
+                    <a href="{% url 'view_applicants' application.job.id %}" class="btn btn-info btn-sm">View Details</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No new applications.</p>
+    {% endif %}
+</div>
+{% endblock %}

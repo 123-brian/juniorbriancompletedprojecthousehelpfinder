@@ -1,0 +1,18 @@
+<ul class="list-group">
+    {% for application in pending_applications %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+            <strong>Househelp:</strong> {{ application.househelp.user.username }} <br>
+            <strong>Applied for:</strong> {{ application.job.job_description }} <br>
+            <strong>Resume:</strong> <a href="{{ application.resume.url }}" target="_blank">View</a> <br>
+            <strong>Cover Letter:</strong> <a href="{{ application.coverletter.url }}" target="_blank">View</a> 
+        </div>
+        <div>
+            <a href="{% url 'verify_application' application.id %}" class="btn btn-success btn-sm">Verify</a>
+            <a href="{% url 'reject_application' application.id %}" class="btn btn-danger btn-sm">Reject</a>
+        </div>
+    </li>
+    {% empty %}
+    <li class="list-group-item">No pending applications.</li>
+    {% endfor %}
+</ul>

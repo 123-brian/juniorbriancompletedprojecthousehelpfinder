@@ -1,0 +1,16 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Job Details</h2>
+    <div class="card shadow p-4">
+        <h4>{{ job.job_title }}</h4>
+        <p><strong>Employer:</strong> {{ job.employer.user.username }}</p>
+        <p><strong>Employer Contact:</strong> {{ job.employer.phone }}</p>
+        <p><strong>Description:</strong> {{ job.job_description }}</p>
+        <p><strong>Location:</strong> {{ job.location }}</p>
+        <p><strong>Salary:</strong> {{ job.offered_salary }}</p>
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

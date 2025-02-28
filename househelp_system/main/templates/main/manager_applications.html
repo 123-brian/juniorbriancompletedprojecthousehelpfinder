@@ -1,0 +1,36 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Pending Job Applications</h2>
+    
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Househelp</th>
+                <th>Job Location</th>
+                <th>Resume</th>
+                <th>Cover Letter</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for application in applications %}
+            <tr>
+                <td>{{ application.househelp.user.username }}</td>
+                <td>{{ application.job.location }}</td>
+                <td><a href="{{ application.resume.url }}" target="_blank">View Resume</a></td>
+                <td><a href="{{ application.coverletter.url }}" target="_blank">View Cover Letter</a></td>
+                <td>
+                    <a href="{% url 'verify_application' application.id %}" class="btn btn-success">Approve</a>
+                    <a href="{% url 'reject_application' application.id %}" class="btn btn-danger">Reject</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center">No pending applications.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

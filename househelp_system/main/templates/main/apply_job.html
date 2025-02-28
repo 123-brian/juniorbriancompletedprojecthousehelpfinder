@@ -1,0 +1,83 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">📄 Apply for {{ job.job_description }}</h2>
+
+    <div class="card shadow-lg p-4">
+        <h4 class="mb-3">🛠 Job Details</h4>
+        <p><strong>📍 Location:</strong> {{ job.location }}</p>
+        <p><strong>💰 Salary:</strong> Ksh{{ job.offered_salary }}</p>
+    </div>
+
+    <!-- Flash Messages -->
+    {% if messages %}
+    <div class="mt-3">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show custom-alert d-flex align-items-center" role="alert">
+                {% if 'success' in message.tags %}
+                    <i class="bi bi-check-circle-fill me-2 text-success"></i>
+                {% elif 'danger' in message.tags %}
+                    <i class="bi bi-x-circle-fill me-2 text-danger"></i>
+                {% elif 'warning' in message.tags %}
+                    <i class="bi bi-exclamation-triangle-fill me-2 text-warning"></i>
+                {% elif 'info' in message.tags %}
+                    <i class="bi bi-info-circle-fill me-2 text-info"></i>
+                {% endif %}
+                <span>{{ message }}</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="card shadow-lg p-4 mt-4">
+        <h4 class="mb-3">📤 Submit Your Application</h4>
+        <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">📎 Upload Cover Letter (PDF only)</label>
+                <input type="file" class="form-control" name="coverletter" accept=".pdf" required>
+                <div class="invalid-feedback">Cover Letter is required and must be a PDF.</div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">📎 Upload Resume (PDF only)</label>
+                <input type="file" class="form-control" name="resume" accept=".pdf" required>
+                <div class="invalid-feedback">Resume is required and must be a PDF.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">🚀 Submit Application</button>
+        </form>
+    </div>
+</div>
+
+<!-- Auto-Dismiss Alerts & Form Validation -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(function () {
+        let alerts = document.querySelectorAll('.custom-alert');
+        alerts.forEach(alert => {
+            let bsAlert = new bootstrap.Alert(alert);
+            bsAlert.close();
+        });
+    }, 5000); // Auto-dismiss after 5 seconds
+
+    // Form validation
+    (function () {
+        'use strict';
+        var forms = document.querySelectorAll('.needs-validation');
+        Array.prototype.slice.call(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    })();
+});
+</script>
+
+{% endblock %}
