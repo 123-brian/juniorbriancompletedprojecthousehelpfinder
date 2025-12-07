@@ -1,0 +1,211 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %} About Us | Helper Hero {% endblock %}
+
+{% block content %}
+
+<style>
+    /* Full-Page Wrapper */
+    .about-wrapper {
+        padding: 6rem 0;
+        background: linear-gradient(180deg, var(--bg-light) 0%, #ffffff 100%);
+    }
+
+    /* Hero Heading Styles */
+    .story-badge {
+        display: inline-block;
+        background: rgba(78, 115, 223, 0.1);
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        padding: 8px 24px;
+        border-radius: 50px;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(78, 115, 223, 0.2);
+    }
+
+    .hero-title-modern {
+        font-weight: 800;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        color: #1a1c23;
+        line-height: 1.1;
+        letter-spacing: -2px;
+        margin-bottom: 1.5rem;
+    }
+
+    .text-gradient {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle-modern {
+        font-size: 1.25rem;
+        color: #64748b;
+        line-height: 1.6;
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+    /* Content Cards */
+    .img-card {
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        transition: transform 0.4s ease;
+    }
+    .img-card:hover { transform: scale(1.02); }
+
+    .feature-box {
+        background: white;
+        border-radius: 20px;
+        border-left: 5px solid var(--primary);
+        padding: 2rem;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+        height: 100%;
+        transition: 0.3s ease;
+    }
+    .feature-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.06);
+    }
+
+    /* Core Values */
+    .value-card {
+        text-align: center;
+        padding: 2rem;
+        transition: 0.3s;
+    }
+
+    .value-icon {
+        width: 70px;
+        height: 70px;
+        background: rgba(78, 115, 223, 0.08);
+        color: var(--primary);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        margin: 0 auto 1.5rem;
+    }
+
+    /* Animated Stat Badges */
+    .stat-badge {
+        background: white;
+        border-radius: 24px;
+        padding: 2.5rem 1.5rem;
+        border: 1px solid #f0f0f0;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+</style>
+
+<div class="about-wrapper fade-in">
+    <div class="container">
+        <div class="text-center mb-5 pb-lg-4">
+            <div class="story-badge">OUR JOURNEY</div>
+            <h1 class="hero-title-modern">
+                Defining the <span class="text-gradient">Next Era</span> <br> 
+                of Domestic Trust
+            </h1>
+            <p class="hero-subtitle-modern">
+                Transforming domestic employment through transparency, security, and verified connections across East Africa.
+            </p>
+        </div>
+
+        <div class="row align-items-center g-5 mb-5 pb-5">
+            <div class="col-lg-6">
+                <div class="img-card">
+                    <img src="{% static 'media/house.jpg' %}" alt="Our Environment" class="img-fluid">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h3 class="fw-bold mb-4">Bridging the Trust Gap</h3>
+                <p class="text-muted mb-4 fs-5" style="line-height: 1.8;">
+                    Founded in Kilifi, **Helper Hero** was created to solve a persistent issue in households: the lack of verified information. We serve as a secure gateway for professionals to find work and families to find peace of mind.
+                </p>
+                <div class="row g-4">
+                    <div class="col-sm-6">
+                        <div class="feature-box">
+                            <h5 class="fw-bold text-primary mb-2">Mission</h5>
+                            <p class="small text-muted mb-0">To set professional standards in domestic staffing through verification and respect.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="feature-box" style="border-color: #10b981;">
+                            <h5 class="fw-bold text-success mb-2">Vision</h5>
+                            <p class="small text-muted mb-0">To be the benchmark for ethical domestic employment services in Africa.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-5 opacity-25">
+
+        <div class="row g-4 mt-5">
+            <div class="col-md-3">
+                <div class="stat-badge">
+                    <h2 class="counter text-primary fw-bold display-6" data-target="1200">0</h2>
+                    <span class="small fw-bold text-muted text-uppercase letter-spacing-1">Verified Helps</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-badge">
+                    <h2 class="counter text-success fw-bold display-6" data-target="850">0</h2>
+                    <span class="small fw-bold text-muted text-uppercase letter-spacing-1">Happy Families</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-badge">
+                    <h2 class="counter text-warning fw-bold display-6" data-target="3000">0</h2>
+                    <span class="small fw-bold text-muted text-uppercase letter-spacing-1">Jobs Created</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-badge">
+                    <h2 class="counter text-danger fw-bold display-6" data-target="99">0</h2>
+                    <span class="small fw-bold text-muted text-uppercase letter-spacing-1">% Satisfaction</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5 pt-lg-5">
+            <a href="{% url 'register_choice' %}" class="btn btn-primary btn-modern px-5 py-3 shadow-lg fs-5 fw-bold rounded-pill">
+                Start Your Journey Today <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Counter Animation Logic
+    const counters = document.querySelectorAll('.counter');
+    const animate = (counter) => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const speed = target / 50;
+        if (count < target) {
+            counter.innerText = Math.ceil(count + speed);
+            setTimeout(() => animate(counter), 25);
+        } else {
+            counter.innerText = target;
+        }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animate(entry.target);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    counters.forEach(c => observer.observe(c));
+</script>
+
+{% endblock %}

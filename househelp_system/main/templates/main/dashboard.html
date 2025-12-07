@@ -1,153 +1,159 @@
 {% extends 'main/base.html' %}
 {% block content %}
-<div class="container mt-5">
 
-    <!-- Dashboard Title Based on User Role -->
-    <div class="d-flex justify-content-between align-items-center">
-        <h2 class="mb-4">Dashboard - {{ user.userprofile.user_type|title }}</h2>
-    </div>
-
-
-    
-
-    <!-- EMPLOYER DASHBOARD -->
-    {% if user.userprofile.user_type == 'employer' %}
-    <div class="card shadow p-4 mb-4">
-        <h3>Manage Job Listings</h3>
-        <button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#postJobModal">Post a Job</button>
-
-        <!-- Display Employer's Job Listings -->
-        <div class="row">
-            {% for job in jobs %}
-            <div class="col-md-4 mb-3">
-                <div class="card shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ job.title }}</h5>
-                        <p class="card-text"><strong>Location:</strong> {{ job.location }}<br>
-                            <strong>Salary:</strong> ${{ job.salary }}</p>
-                        <a href="{% url 'job_detail' job.id %}" class="btn btn-primary">View Applicants</a>
-                        <button class="btn btn-warning" onclick="editJob('{{ job.id }}')">Edit</button>
-                        <button class="btn btn-danger" onclick="deleteJob('{{ job.id }}')">Delete</button>
-                    </div>
-                </div>
-            </div>
-            {% empty %}
-            <p>No jobs posted yet.</p>
-            {% endfor %}
-        </div>
-    </div>
-
-    <!-- Househelp Listings for Employers -->
-    <div class="card shadow p-4 mb-4">
-        <h3>Available Househelps</h3>
-        <div class="row">
-            {% for profile in househelps %}
-            <div class="col-md-4 mb-3">
-                <div class="card shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ profile.user.username }}</h5>
-                        <p class="card-text">
-                            <strong>Skills:</strong> {{ profile.househelpprofile.skills }}<br>
-                            <strong>Experience:</strong> {{ profile.househelpprofile.experience }} years<br>
-                            <strong>Availability:</strong> {{ profile.househelpprofile.availability }}<br>
-                            <strong>Expected Salary:</strong> ${{ profile.househelpprofile.expected_salary }}
-                        </p>
-                        <button class="btn btn-primary" onclick="contactUser('{{ profile.user.email }}')">Contact</button>
-                    </div>
-                </div>
-            </div>
-            {% empty %}
-            <p>No househelps available.</p>
-            {% endfor %}
-        </div>
-    </div>
-
-    {% endif %}
-
-    <!-- HOUSEHELP DASHBOARD -->
-    {% if user.userprofile.user_type == 'househelp' %}
-    <div class="card shadow p-4 mb-4">
-        <h3>Available Jobs</h3>
-        <div class="row">
-            {% for job in jobs %}
-            <div class="col-md-4 mb-3">
-                <div class="card shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ job.title }}</h5>
-                        <p class="card-text">
-                            <strong>Location:</strong> {{ job.location }}<br>
-                            <strong>Salary:</strong> ${{ job.salary }}</p>
-                            <button class="btn btn-primary" onclick="applyForJob('{{ job.id }}')">Apply</button>
-                    </div>
-                </div>
-            </div>
-            {% empty %}
-            <p>No jobs available at the moment.</p>
-            {% endfor %}
-        </div>
-    </div>
-
-    <!-- Application Status -->
-    <div class="card shadow p-4 mb-4">
-        <h3>My Applications</h3>
-        <ul class="list-group">
-            {% for application in applications %}
-            <li class="list-group-item">
-                {{ application.job.title }} - <strong>Status:</strong> {{ application.status }}
-            </li>
-            {% empty %}
-            <p>You have not applied for any jobs yet.</p>
-            {% endfor %}
-        </ul>
-    </div>
-    {% endif %}
-</div>
-
-<!-- Job Posting Modal (For Employers) -->
-<div class="modal fade" id="postJobModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Post a Job</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <form id="jobPostForm">
-                    {% csrf_token %}
-                    <div class="mb-3">
-                        <label for="title" class="form-label">Job Title</label>
-                        <input type="text" class="form-control" id="title" name="title" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="location" class="form-label">Location</label>
-                        <input type="text" class="form-control" id="location" name="location" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="salary" class="form-label">Salary</label>
-                        <input type="number" class="form-control" id="salary" name="salary" required>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Post Job</button>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-
-<script>
-function applyForJob(jobId) {
-    fetch(`/apply-job/${jobId}/`, { method: "POST", headers: { "X-CSRFToken": document.querySelector("[name=csrfmiddlewaretoken]").value }})
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) alert("Application submitted!");
-        else alert("Error applying for job.");
-    });
-}
-
-function deleteJob(jobId) {
-    if (confirm("Are you sure you want to delete this job?")) {
-        fetch(`/delete-job/${jobId}/`, { method: "DELETE", headers: { "X-CSRFToken": document.querySelector("[name=csrfmiddlewaretoken]").value }})
-        .then(() => window.location.reload());
+<style>
+    .dash-header {
+        border-radius: 20px;
+        background: white;
+        padding: 2.5rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        margin-bottom: 2rem;
     }
-}
-</script>
+
+    .service-card {
+        background: white;
+        border-radius: 18px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid rgba(0,0,0,0.05);
+        height: 100%;
+    }
+
+    .service-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    }
+
+    .icon-box-dash {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        margin-bottom: 1.25rem;
+    }
+
+    /* Status Pills */
+    .status-badge {
+        font-weight: 600;
+        font-size: 0.75rem;
+        padding: 0.4rem 0.8rem;
+        border-radius: 50px;
+        text-transform: uppercase;
+    }
+
+    .btn-floating-action {
+        border-radius: 12px;
+        font-weight: 700;
+        padding: 0.75rem 1.5rem;
+    }
+</style>
+
+<div class="container py-4">
+    <div class="dash-header d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <div>
+            <span class="badge bg-primary-light text-primary mb-2">Authenticated: {{ user.userprofile.user_type|title }}</span>
+            <h2 class="fw-bold mb-0">Hello, {{ user.username }} 👋</h2>
+        </div>
+        {% if user.userprofile.user_type == 'employer' %}
+        <button class="btn btn-primary btn-floating-action mt-3 mt-md-0" data-bs-toggle="modal" data-bs-target="#postJobModal">
+            <i class="fas fa-plus me-2"></i> Post New Job
+        </button>
+        {% endif %}
+    </div>
+
+    {% if user.userprofile.user_type == 'employer' %}
+    <section class="mb-5">
+        <h4 class="fw-bold mb-4"><i class="fas fa-briefcase me-2 text-primary"></i> Your Job Listings</h4>
+        <div class="row g-4">
+            {% for job in jobs %}
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card p-4">
+                    <h5 class="fw-bold">{{ job.title }}</h5>
+                    <p class="text-muted small mb-4">
+                        <i class="fas fa-map-marker-alt me-1"></i> {{ job.location }} | 
+                        <i class="fas fa-wallet me-1"></i> ${{ job.salary }}
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'job_detail' job.id %}" class="btn btn-outline-primary btn-sm flex-grow-1">Applicants</a>
+                        <button class="btn btn-light btn-sm" onclick="editJob('{{ job.id }}')"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-light btn-sm text-danger" onclick="deleteJob('{{ job.id }}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5 bg-white rounded-4 border-dashed">
+                <p class="text-muted">No jobs posted yet. Click 'Post New Job' to start hiring.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section>
+        <h4 class="fw-bold mb-4"><i class="fas fa-users me-2 text-primary"></i> Suggested Talent</h4>
+        <div class="row g-4">
+            {% for profile in househelps %}
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card p-4 border-0 shadow-sm">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="icon-box-dash bg-light text-primary mb-0 me-3">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h6 class="fw-bold mb-0">{{ profile.user.username }}</h6>
+                    </div>
+                    <p class="small text-muted mb-2"><strong>Skills:</strong> {{ profile.househelpprofile.skills|truncatechars:40 }}</p>
+                    <p class="small text-muted mb-3"><strong>Exp:</strong> {{ profile.househelpprofile.experience }} Years</p>
+                    <button class="btn btn-primary btn-modern w-100 btn-sm" onclick="contactUser('{{ profile.user.email }}')">Contact Help</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if user.userprofile.user_type == 'househelp' %}
+    <section class="mb-5">
+        <h4 class="fw-bold mb-4"><i class="fas fa-search me-2 text-primary"></i> Jobs Matching Your Skills</h4>
+        <div class="row g-4">
+            {% for job in jobs %}
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card p-4">
+                    <div class="icon-box-dash bg-primary-light text-primary">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <h5 class="fw-bold">{{ job.title }}</h5>
+                    <p class="text-muted small">📍 {{ job.location }} | 💰 ${{ job.salary }}</p>
+                    <button class="btn btn-primary w-100 btn-modern" onclick="applyForJob('{{ job.id }}')">Quick Apply</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section>
+        <h4 class="fw-bold mb-4"><i class="fas fa-paper-plane me-2 text-primary"></i> My Applications</h4>
+        <div class="app-stream bg-white p-3 rounded-4 shadow-sm">
+            {% for application in applications %}
+            <div class="d-flex justify-content-between align-items-center p-3 border-bottom last-border-0">
+                <div>
+                    <h6 class="fw-bold mb-0">{{ application.job.title }}</h6>
+                    <small class="text-muted">Applied at {{ job.location }}</small>
+                </div>
+                <span class="status-badge {% if application.status == 'pending' %}bg-warning-light text-warning{% else %}bg-success-light text-success{% endif %}">
+                    {{ application.status }}
+                </span>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted py-3">No applications tracked yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
+
+<div class="modal fade" id="postJobModal" tabindex="-1">
+    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Post Job Now</button>
+</div>
+
 {% endblock %}

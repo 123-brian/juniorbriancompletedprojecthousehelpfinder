@@ -4,104 +4,203 @@
     {% load static %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HouseHelp Connect</title>
+    <title>{% block title %}{% endblock %} | Helper Hero</title>
 
-    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" type="text/css" href="{% static 'main/css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4e73df;
+            --primary-dark: #3751a1;
+            --accent: #6c9eff;
+            --bg-light: #f8f9fc;
+            --text-dark: #2d3436;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* --- MODERN NAVBAR --- */
+        .navbar {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9) !important;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: var(--primary) !important;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #555 !important;
+            margin: 0 5px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        .top-bar {
+            background-color: var(--primary);
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* --- BUTTONS --- */
+        .btn-modern {
+            border-radius: 8px;
+            padding: 8px 20px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-auth-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-auth-outline:hover {
+            background-color: var(--primary);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        /* --- CONTENT WRAPPER --- */
+        main {
+            min-height: 80vh;
+        }
+
+        /* --- FOOTER --- */
+        .footer-main {
+            background: #1a1c23;
+            color: #d1d1d1;
+            padding-top: 60px;
+        }
+
+        .footer-main h5 {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-link {
+            text-decoration: none;
+            color: #d1d1d1;
+            transition: 0.3s;
+        }
+
+        .footer-link:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        /* --- ANIMATIONS --- */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'media/image.png' %}">
 </head>
 <body>
 
-    <!-- ✅ NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
-        <div class="container">
-            <a class="navbar-brand fw-bold text-primary" href="{% url 'home' %}">
-                <i class="fas fa-home"></i> HouseHelp Connect
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    {% if user.is_authenticated %}
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link btn btn-outline-danger px-3" href="{% url 'logout' %}">
-                                <i class="fas fa-sign-out-alt"></i> Logout
-                            </a>
-                        </li>
-                    {% else %}
-                        <li class="nav-item">
-                            <a class="nav-link btn btn-outline-primary px-3" href="{% url 'login' %}">
-                                <i class="fas fa-sign-in-alt"></i> Login
-                            </a>
-                        </li>
-                        <li class="nav-item ms-2">
-                            <a class="nav-link btn btn-outline-primary px-3" href="{% url 'register_choice' %}">
-                                <i class="fas fa-user-plus"></i> Register
-                            </a>
-                        </li>
-                    {% endif %}
+<div class="top-bar py-2 text-white d-none d-md-block">
+    <div class="container d-flex justify-content-between">
+        <div>
+            <i class="fas fa-envelope me-2"></i> support@househelpconnect.com
+            <span class="mx-3 opacity-50">|</span>
+            <i class="fas fa-phone me-2"></i> +254 796 281 533
+        </div>
+        <div class="socials">
+            <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <i class="fas fa-handshake me-2"></i>Helper Hero <span class="text-dark"></span>
+        </a>
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navRes">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navRes">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'testimonials' %}">Testimonials</a></li>
+            </ul>
+            
+            <div class="d-flex align-items-center gap-2">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}" class="nav-link"><i class="fas fa-chart-line me-1"></i> Dashboard</a>
+                    <a href="{% url 'logout' %}" class="btn btn-modern btn-outline-danger">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-modern btn-auth-outline">Login</a>
+                    <a href="{% url 'register_choice' %}" class="btn btn-modern btn-primary text-white shadow-sm">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-5 fade-in">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer-main mt-5">
+    <div class="container pb-5">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <h5>Our Vision</h5>
+                <p class="small">We revolutionize domestic employment through security and transparency, creating lasting trust between employers and verified domestic professionals.</p>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <h5>Platform</h5>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'home' %}" class="footer-link small">Home</a></li>
+                    <li><a href="{% url 'register_choice' %}" class="footer-link small">Register</a></li>
+                    <li><a href="{% url 'login' %}" class="footer-link small">Login</a></li>
                 </ul>
             </div>
-        </div>
-    </nav>
-
-    {% comment %} <!-- ✅ HERO SECTION -->
-    <header class="hero-section text-center py-5 text-white">
-        <div class="container">
-            <h1 class="fw-bold">Find Reliable Househelps & Trusted Employers</h1>
-            <p class="lead">Connecting househelps with potential employers seamlessly.</p>
-        </div>
-    </header> {% endcomment %}
-
-    <!-- ✅ MAIN CONTENT -->
-    <main class="container my-5">
-        {% block content %}
-        {% endblock %}
-    </main>
-
-    <!-- ✅ FOOTER -->
-    <footer class="footer-section text-white py-4">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4">
-                    <h5>Our Vision</h5>
-                    <p>To revolutionize domestic employment through a secure, transparent platform that connects employers with verified househelps, fostering trust and lasting relationships.</p>
-                </div>
-                <div class="col-md-4">
-                    <h5>Quick Links</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="{% url 'home' %}" class="text-light">Home</a></li>
-                        <li><a href="{% url 'register_choice' %}" class="text-light">Register</a></li>
-                        <li><a href="{% url 'login' %}" class="text-light">Login</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-4">
-                    <h5>Contact Us</h5>
-                    <p><i class="fas fa-envelope"></i> support@househelpconnect.com</p>
-                    <p><i class="fas fa-phone"></i> +254796281533</p>
-                    <p><i class="fas fa-map-marker-alt"></i> Kilifi, Kenya</p>
-                </div>
+            <div class="col-lg-3 col-md-6">
+                <h5>Legal</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="footer-link small">Privacy Policy</a></li>
+                    <li><a href="#" class="footer-link small">Terms of Service</a></li>
+                </ul>
             </div>
-            <hr class="bg-light">
-            <p class="text-center mb-0">&copy; 2025 Junior Brian HouseHelp Connect. All rights reserved.</p>
+            <div class="col-lg-3 col-md-6">
+                <h5>Get in Touch</h5>
+                <div class="small mb-2"><i class="fas fa-envelope me-2 text-primary"></i> support@househelpconnect.com</div>
+                <div class="small mb-2"><i class="fas fa-phone me-2 text-primary"></i> +254 796 281 533</div>
+                <div class="small"><i class="fas fa-map-marker-alt me-2 text-primary"></i> Kilifi, Kenya</div>
+            </div>
         </div>
-    </footer>
+    </div>
+    <div class="py-4 border-top border-secondary text-center">
+        <p class="small mb-0 opacity-50">&copy; 2025 Junior Brian | Helper Hero. All rights reserved.</p>
+    </div>
+</footer>
 
-    <!-- ✅ SCRIPTS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{% static 'main/js/script.js' %}"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

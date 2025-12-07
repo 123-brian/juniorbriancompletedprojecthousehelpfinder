@@ -1,50 +1,159 @@
 {% extends 'main/base.html' %}
 {% block content %}
-<div class="container mt-5">
-    <h2>Job Applications</h2>
 
-    <table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>Househelp</th>
-                <th>Job Location</th>
-                <th>Salary</th>
-                <th>Status</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for application in applications %}
-            <tr>
-                <td>{{ application.househelp.user.username }}</td>
-                <td>{{ application.job.location }}</td>
-                <td>${{ application.job.offered_salary }}</td>
-                <td>
-                    {% if application.status == 'pending' %}
-                        <span class="badge bg-warning">Pending</span>
-                    {% elif application.status == 'accepted' %}
-                        <span class="badge bg-success">Accepted</span>
-                    {% elif application.status == 'rejected' %}
-                        <span class="badge bg-danger">Rejected</span>
-                    {% else %}
-                        <span class="badge bg-secondary">{{ application.status }}</span>
-                    {% endif %}
-                </td>
-                <td>
-                    {% if application.status == 'pending' %}
-                        <a href="{% url 'update_application_status' application.id 'accepted' %}" class="btn btn-success">Accept</a>
-                        <a href="{% url 'update_application_status' application.id 'rejected' %}" class="btn btn-danger">Reject</a>
-                    {% else %}
-                        <button class="btn btn-secondary" disabled>{{ application.status|title }}</button>
-                    {% endif %}
-                </td>
-            </tr>
-            {% empty %}
-            <tr>
-                <td colspan="5" class="text-center">No applications available.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+<style>
+    .applications-wrapper {
+        max-width: 950px;
+        margin: 2rem auto;
+    }
+
+    /* Stream Container */
+    .app-stream {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        border: 1px solid rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+
+    /* Header for the stream */
+    .stream-header {
+        background: #f8f9fc;
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid #edf2f7;
+        font-weight: 700;
+        font-size: 0.8rem;
+        color: #adb5bd;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* Individual Application Row */
+    .app-row {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #f0f0f0;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        display: flex;
+        align-items: center;
+        background: white;
+    }
+
+    .app-row:last-child {
+        border-bottom: none;
+    }
+
+    /* ✨ Interactive Hover Effect */
+    .app-row:hover {
+        background-color: #f8faff;
+        transform: translateX(10px);
+        box-shadow: -5px 0 0 var(--primary);
+    }
+
+    /* Status Pill Styling */
+    .status-pill {
+        padding: 0.4rem 0.8rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.75rem;
+        text-transform: capitalize;
+    }
+
+    .status-pending { background: #fff8eb; color: #f6ad55; }
+    .status-accepted { background: #f0fff4; color: #38a169; }
+    .status-rejected { background: #fff5f5; color: #e53e3e; }
+    .status-other { background: #f7fafc; color: #718096; }
+
+    .user-avatar-circle {
+        width: 40px;
+        height: 40px;
+        background: rgba(78, 115, 223, 0.1);
+        color: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        margin-right: 1rem;
+    }
+
+    .btn-sm-modern {
+        border-radius: 8px;
+        padding: 5px 15px;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+</style>
+
+<div class="applications-wrapper fade-in">
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">Applicant Management</h2>
+        <p class="text-muted">Review and process help applications for your listings.</p>
+    </div>
+
+    <div class="app-stream">
+        <div class="row g-0 stream-header d-none d-md-flex">
+            <div class="col-md-4">Applicant / Listing</div>
+            <div class="col-md-2 text-center">Salary</div>
+            <div class="col-md-2 text-center">Status</div>
+            <div class="col-md-4 text-end">Management Actions</div>
+        </div>
+
+        {% for application in applications %}
+        <div class="row g-0 app-row">
+            
+            <div class="col-md-4 d-flex align-items-center">
+                <div class="user-avatar-circle">
+                    {{ application.househelp.user.username|slice:":1"|upper }}
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0 text-dark">{{ application.househelp.user.username|title }}</h6>
+                    <small class="text-muted"><i class="fas fa-map-marker-alt me-1"></i> {{ application.job.location }}</small>
+                </div>
+            </div>
+
+            <div class="col-md-2 text-md-center py-2">
+                <span class="d-md-none text-muted small fw-bold">Salary: </span>
+                <span class="fw-bold text-dark">${{ application.job.offered_salary }}</span>
+            </div>
+
+            <div class="col-md-2 text-md-center py-2">
+                {% if application.status == 'pending' %}
+                    <span class="status-pill status-pending">Pending</span>
+                {% elif application.status == 'accepted' %}
+                    <span class="status-pill status-accepted">Accepted</span>
+                {% elif application.status == 'rejected' %}
+                    <span class="status-pill status-rejected">Rejected</span>
+                {% else %}
+                    <span class="status-pill status-other">{{ application.status }}</span>
+                {% endif %}
+            </div>
+
+            <div class="col-md-4 text-md-end pt-2 pt-md-0">
+                {% if application.status == 'pending' %}
+                    <a href="{% url 'update_application_status' application.id 'accepted' %}" class="btn btn-success btn-sm-modern shadow-sm me-1">
+                        <i class="fas fa-check me-1"></i> Accept
+                    </a>
+                    <a href="{% url 'update_application_status' application.id 'rejected' %}" class="btn btn-outline-danger btn-sm-modern">
+                        <i class="fas fa-times me-1"></i> Reject
+                    </a>
+                {% else %}
+                    <button class="btn btn-light btn-sm-modern disabled w-100 w-md-auto text-uppercase" style="font-size: 0.7rem;">
+                        {{ application.status }}
+                    </button>
+                {% endif %}
+            </div>
+
+        </div>
+        {% empty %}
+        <div class="p-5 text-center">
+            <div class="mb-3 opacity-25">
+                <i class="fas fa-inbox fa-4x text-muted"></i>
+            </div>
+            <h5 class="fw-bold text-muted">No Applications Found</h5>
+            <p class="text-muted mb-0">Wait for verified househelps to apply for your listings.</p>
+        </div>
+        {% endfor %}
+    </div>
 </div>
+
 {% endblock %}

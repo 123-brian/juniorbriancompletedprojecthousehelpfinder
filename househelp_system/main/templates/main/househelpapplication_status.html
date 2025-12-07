@@ -1,41 +1,145 @@
 {% extends 'main/base.html' %}
 {% block content %}
-<div class="container mt-5">
-    <h2>My Job Applications</h2>
 
-    <table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>Job Location</th>
-                <th>Salary</th>
-                <th>Status</th>
-                <th>Applied On</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for application in applications %}
-            <tr>
-                <td>{{ application.job.location }}</td>
-                <td>${{ application.job.offered_salary }}</td>
-                <td>
-                    {% if application.status == 'pending' %}
-                        <span class="badge bg-warning">Pending</span>
-                    {% elif application.status == 'accepted' %}
-                        <span class="badge bg-success">Accepted</span>
-                    {% elif application.status == 'rejected' %}
-                        <span class="badge bg-danger">Rejected</span>
-                    {% else %}
-                        <span class="badge bg-secondary">{{ application.status }}</span>
-                    {% endif %}
-                </td>
-                <td>{{ application.applied_at|date:"F d, Y" }}</td>
-            </tr>
-            {% empty %}
-            <tr>
-                <td colspan="4" class="text-center">You have not applied for any jobs yet.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+<style>
+    .application-header {
+        margin-bottom: 2rem;
+    }
+
+    .app-card-wrapper {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        border: 1px solid rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+
+    /* Column Headers for Desktop */
+    .thead-modern {
+        background: #f8f9fc;
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid #edf2f7;
+        font-weight: 700;
+        font-size: 0.8rem;
+        color: #adb5bd;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .app-item-row {
+        padding: 1.5rem;
+        border-bottom: 1px solid #f0f0f0;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .app-item-row:hover {
+        background-color: #fcfdfe;
+    }
+
+    .app-item-row:last-child {
+        border-bottom: none;
+    }
+
+    /* Status Pill Styling */
+    .status-pill {
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.75rem;
+        display: inline-flex;
+        align-items: center;
+        text-transform: capitalize;
+    }
+
+    .status-pending { background: #fff8eb; color: #f6ad55; }
+    .status-accepted { background: #f0fff4; color: #38a169; }
+    .status-rejected { background: #fff5f5; color: #e53e3e; }
+    .status-other { background: #f7fafc; color: #718096; }
+
+    .loc-icon-circle {
+        width: 45px;
+        height: 45px;
+        background: rgba(78, 115, 223, 0.08);
+        color: var(--primary);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1.25rem;
+    }
+
+    @media (max-width: 768px) {
+        .thead-modern { display: none; }
+        .app-item-row { flex-direction: column; align-items: flex-start; padding: 1.25rem; }
+        .app-data-col { width: 100%; margin-bottom: 0.75rem; }
+        .mobile-label { display: block; font-weight: 700; font-size: 0.7rem; color: #adb5bd; text-transform: uppercase; margin-bottom: 0.25rem; }
+    }
+</style>
+
+<div class="container py-4 fade-in">
+    <div class="application-header">
+        <h2 class="fw-bold mb-1">Application History</h2>
+        <p class="text-muted small">Monitor the progress of your submitted job applications.</p>
+    </div>
+
+    <div class="app-card-wrapper">
+        <div class="row g-0 thead-modern d-none d-md-flex">
+            <div class="col-md-4">Listing & Location</div>
+            <div class="col-md-3 text-center">Offered Salary</div>
+            <div class="col-md-2 text-center">Current Status</div>
+            <div class="col-md-3 text-end">Applied Date</div>
+        </div>
+
+        {% for application in applications %}
+        <div class="app-item-row g-0">
+            
+            <div class="col-md-4 app-data-col d-flex align-items-center">
+                <div class="loc-icon-circle">
+                    <i class="fas fa-map-pin"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0 text-dark">{{ application.job.location }}</h6>
+                    <small class="text-muted">{{ application.job.job_description|truncatechars:35 }}</small>
+                </div>
+            </div>
+
+            <div class="col-md-3 app-data-col text-md-center">
+                <span class="mobile-label d-md-none">Salary</span>
+                <span class="fw-bold" style="color: #2d3436;">KES {{ application.job.offered_salary }}</span>
+            </div>
+
+            <div class="col-md-2 app-data-col text-md-center">
+                <span class="mobile-label d-md-none">Application Status</span>
+                {% if application.status == 'pending' %}
+                    <span class="status-pill status-pending"><i class="fas fa-hourglass-half me-2"></i> Pending</span>
+                {% elif application.status == 'accepted' %}
+                    <span class="status-pill status-accepted"><i class="fas fa-check-circle me-2"></i> Accepted</span>
+                {% elif application.status == 'rejected' %}
+                    <span class="status-pill status-rejected"><i class="fas fa-times-circle me-2"></i> Rejected</span>
+                {% else %}
+                    <span class="status-pill status-other">{{ application.status }}</span>
+                {% endif %}
+            </div>
+
+            <div class="col-md-3 app-data-col text-md-end">
+                <span class="mobile-label d-md-none">Date Submitted</span>
+                <span class="text-muted small fw-medium">{{ application.applied_at|date:"M d, Y" }}</span>
+            </div>
+
+        </div>
+        {% empty %}
+        <div class="p-5 text-center bg-light border-top">
+            <div class="mb-3 text-muted opacity-25">
+                <i class="fas fa-clipboard-list fa-3x"></i>
+            </div>
+            <h5 class="fw-bold text-muted">No Applications Yet</h5>
+            <p class="text-muted mb-0">Browse available jobs to start your application journey.</p>
+        </div>
+        {% endfor %}
+    </div>
 </div>
+
 {% endblock %}

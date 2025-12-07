@@ -1,103 +1,264 @@
 {% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %} Home Page - Helper Hero {% endblock %}
+
 {% block content %}
-<!-- Navigation Bar -->
-<nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top" style="padding: 2px 0;">
-    <div class="container">
-        <a class="navbar-brand fw-bold text-primary" href="#">Helper Hero</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
+<style>
+    /* 🌟 Force Hero to cover full width despite the parent container */
+    .hero-wrapper {
+        position: relative;
+        left: 50%;
+        right: 50%;
+        margin-left: -50vw;
+        margin-right: -50vw;
+        width: 100vw;
+        height: 85vh; /* Reduced height slightly for better balance on desktop */
+        margin-top: -3rem; /* Compensate for base.html main padding */
+        overflow: hidden;
+    }
+
+    .carousel-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+
+    .carousel-slide {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.8s ease-in-out, visibility 0.8s;
+    }
+
+    .carousel-slide.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .carousel-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero-content {
+        text-align: center;
+        color: white;
+        max-width: 900px;
+        padding: 20px;
+    }
+
+    .hero-content h5 {
+        font-weight: 500;
+        letter-spacing: 3px;
+        color: var(--accent);
+        margin-bottom: 1rem;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-content p {
+        font-size: 1.25rem;
+        opacity: 0.9;
+        margin-bottom: 2.5rem;
+    }
+
+    /* --- MODERN FEATURE CARDS --- */
+    .feature-card {
+        background: #fff;
+        border-radius: 16px;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .icon-box {
+        width: 70px;
+        height: 70px;
+        background: rgba(78, 115, 223, 0.1);
+        color: var(--primary);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 1.75rem;
+    }
+
+    /* --- FAQ STYLING --- */
+    .accordion-item {
+        border: none;
+        margin-bottom: 1rem;
+        border-radius: 12px !important;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .accordion-button {
+        font-weight: 600;
+        padding: 1.25rem;
+    }
+
+    .accordion-button:not(.collapsed) {
+        background-color: var(--primary);
+        color: white;
+    }
+</style>
+
+<section class="hero-wrapper">
+    <div class="carousel-container">
+        <div class="carousel-slide active">
+            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1920" alt="Home Services">
+            <div class="overlay">
+                <div class="hero-content">
+                    <h5>WELCOME TO HELPER HERO</h5>
+                    <h1>Smart Solutions for a Seamless Life</h1>
+                    <p>Connecting trusted home professionals with busy families across the nation.</p>
+                    <div class="d-flex gap-3 justify-content-center">
+                        <a href="{% url 'register_choice' %}" class="btn btn-primary btn-modern px-5 py-3 shadow">Get Started</a>
+                        <a href="{% url 'login' %}" class="btn btn-outline-light btn-modern px-5 py-3">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=1920" alt="Best Home Services">
+            <div class="overlay">
+                <div class="hero-content">
+                    <h5>RELIABLE & VERIFIED</h5>
+                    <h1>Quality Care You Can Trust</h1>
+                    <p>Verified househelps ready to make your home shine.</p>
+                    <div class="d-flex gap-3 justify-content-center">
+                        <a href="{% url 'register_choice' %}" class="btn btn-primary btn-modern px-5 py-3">Join Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-nav prev border-0 position-absolute start-0 top-50 translate-middle-y ms-4 bg-transparent text-white" onclick="changeSlide(-1)">
+            <i class="fas fa-chevron-left fa-2x opacity-50"></i>
         </button>
-        <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-            <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
-            </ul>
-        </div>
-    </div>
-</nav>
-
-<!-- Hero Section -->
-<div id="home" class="container mt-5 pt-5 text-center w-100 vh-100 position-relative" style="background: url('/static/media/background.jpg') no-repeat center center/cover; opacity: 0.9;">
-    <h1 class="display-4 fw-bold mb-3 text-primary">HI, WELCOME TO HELPER HERO.</h1>
-    <h2 class="mb-4">A web-based linker for connecting Employers<br> with qualified Househelps</h2>          
-    <div class="d-grid gap-3 col-md-6 mx-auto">
-        <a href="{% url 'register_choice' %}" class="btn btn-primary btn-lg shadow">Register</a>
-        <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg shadow">Login</a>
-    </div>
-</div>
-
-
-<!-- About Us Section -->
-<section id="about" class="py-5 bg-light w-100 vh-100 d-flex align-items-center">
-    <div class="container-fluid">
-        <div class="row align-items-center">
-            <!-- Left Half: Image -->
-            <div class="col-md-6 text-center">
-                <img src="static/media/house.jpg" alt="About Us Image" class="img-fluid rounded">
-            </div>
-            
-            <!-- Right Half: Text -->
-            <div class="col-md-6">
-                <h2 class="mb-4 fw-bold text-dark text-center">About Us</h2>
-                <p style="text-align: justify; font-family: 'Times New Roman', Times, serif; font-size: 18px; line-height: 1.5; color: #6c757d;">
-                    Helper Hero connects trusted househelps with employers looking for permanent domestic assistance, ensuring a transparent and safe hiring process. Our platform simplifies the search by providing verified profiles, background checks, and user reviews. Employers can find skilled and experienced househelps who match their needs, while househelps can connect with reliable employers offering fair and stable job opportunities. We prioritize security, professionalism, and efficiency to create a seamless and trustworthy experience for both parties.
-                </p>
-            </div>
-        </div>
+        <button class="carousel-nav next border-0 position-absolute end-0 top-50 translate-middle-y me-4 bg-transparent text-white" onclick="changeSlide(1)">
+            <i class="fas fa-chevron-right fa-2x opacity-50"></i>
+        </button>
     </div>
 </section>
 
+<section class="py-5 my-5">
+    <div class="container text-center mb-5">
+        <h2 class="fw-bold" data-aos="fade-up">Why Choose Our Platform?</h2>
+        <div class="mx-auto bg-primary mb-3" style="width: 60px; height: 3px;"></div>
+        <p class="text-muted" data-aos="fade-up">We simplify domestic employment through safety and technology.</p>
+    </div>
 
-
-<!-- Testimonials Section -->
-<section id="testimonials" class="py-5 w-100 vh-100">
-    <div class="container-fluid text-center">
-        <h2 class="mb-4 fw-bold text-dark">Testimonials</h2>
-        <div class="row g-4 justify-content-center">
-            <div class="col-md-3">
-                <div class="card border-0 shadow-lg p-4 d-flex flex-column align-items-center text-center" style="height: 320px;">
-                    <img src="static/media/felix.jpg" alt="Felix W." class="rounded-circle mb-3" width="80" height="80" style="object-fit: cover;">
-                    <p class="fst-italic text-muted flex-grow-1">"Thanks to Helper Hero, I found a reliable househelp within a week!"</p>
-                    <p class="fw-bold text-primary">- Felix W.</p>
+    <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up">
+            <div class="feature-card p-5 text-center h-100">
+                <div class="icon-box">
+                    <i class="fas fa-user-check"></i>
                 </div>
+                <h5 class="fw-bold">Verified Profiles</h5>
+                <p class="text-muted mb-0">Identity and background checks ensure absolute peace of mind for every hire.</p>
             </div>
-            <div class="col-md-3">
-                <div class="card border-0 shadow-lg p-4 d-flex flex-column align-items-center text-center" style="height: 320px;">
-                    <img src="static/media/ephy.jpg" alt="Ephy K." class="rounded-circle mb-3" width="80" height="80" style="object-fit: cover;">
-                    <p class="fst-italic text-muted flex-grow-1">"This platform helped me secure a job with a great employer."</p>
-                    <p class="fw-bold text-primary">- Ephy K.</p>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="feature-card p-5 text-center h-100">
+                <div class="icon-box">
+                    <i class="fas fa-bolt"></i>
                 </div>
+                <h5 class="fw-bold">Smart Matching</h5>
+                <p class="text-muted mb-0">Our algorithm finds the best fit based on skills and location in seconds.</p>
             </div>
-            <div class="col-md-3">
-                <div class="card border-0 shadow-lg p-4 d-flex flex-column align-items-center text-center" style="height: 320px;">
-                    <img src="static/media/austine.jpg" alt="Austine T." class="rounded-circle mb-3" width="80" height="80" style="object-fit: cover;">
-                    <p class="fst-italic text-muted flex-grow-1">"Easy to use and professional. I got connected fast!"</p>
-                    <p class="fw-bold text-primary">- Austine T.</p>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="feature-card p-5 text-center h-100">
+                <div class="icon-box">
+                    <i class="fas fa-headset"></i>
                 </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card border-0 shadow-lg p-4 d-flex flex-column align-items-center text-center" style="height: 320px;">
-                    <img src="static/media/junior.jpg" alt="Junior B." class="rounded-circle mb-3" width="80" height="80" style="object-fit: cover;">
-                    <p class="fst-italic text-muted flex-grow-1">"Helper Hero saved me so much time!"</p>
-                    <p class="fw-bold text-primary">- Junior B.</p>
-                </div>
+                <h5 class="fw-bold">24/7 Support</h5>
+                <p class="text-muted mb-0">Dedicated support team to assist with on-boarding and post-hiring needs.</p>
             </div>
         </div>
     </div>
 </section>
 
+<section class="py-5 bg-white border-top">
+    <div class="container py-4">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="fw-bold">Common Inquiries</h2>
+            <p class="text-muted">Everything you need to know about getting started.</p>
+        </div>
 
-<!-- Contact Us Section -->
-<section id="contact" class="py-5 bg-light">
-    <div class="container text-center">
-        <h2 class="mb-4 fw-bold text-dark">Contact Us</h2>
-        <p class="text-muted">Have questions? Reach out to us!</p>
-        <p>Email: <strong>juniorbrian@gmail.com</strong></p>
-        <p>Phone: <strong>+254 796 281 1533</strong></p>
-        <p>Address: Kilifi, Kenya</p>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="accordion" id="faqAccordion" data-aos="fade-up">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+                                How do I register as a househelp?
+                            </button>
+                        </h2>
+                        <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">Click Register, upload your verified ID and skills portfolio, then await our team's verification call.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+                                Is the platform secure for employers?
+                            </button>
+                        </h2>
+                        <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">Yes. We use end-to-end encryption for initial communication and perform mandatory background checks on all help.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({ once: true, duration: 800 });
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.carousel-slide');
+    
+    function showSlide(n) {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (n + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+    }
+
+    function changeSlide(direction) {
+        showSlide(currentSlide + direction);
+    }
+
+    // Auto switch every 6 seconds
+    setInterval(() => changeSlide(1), 6000);
+</script>
 
 {% endblock %}

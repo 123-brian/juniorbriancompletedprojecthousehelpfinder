@@ -1,16 +1,141 @@
 {% extends 'main/base.html' %}
-
 {% block content %}
-<div class="container mt-5">
-    <h2 class="text-center">Job Details</h2>
-    <div class="card shadow p-4">
-        <h4>{{ job.job_title }}</h4>
-        <p><strong>Employer:</strong> {{ job.employer.user.username }}</p>
-        <p><strong>Employer Contact:</strong> {{ job.employer.phone }}</p>
-        <p><strong>Description:</strong> {{ job.job_description }}</p>
-        <p><strong>Location:</strong> {{ job.location }}</p>
-        <p><strong>Salary:</strong> {{ job.offered_salary }}</p>
-        <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+
+<style>
+    .detail-wrapper {
+        max-width: 800px;
+        margin: 2rem auto;
+    }
+
+    .job-profile-card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+        border: 1px solid rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+
+    .job-profile-header {
+        background: var(--primary);
+        padding: 3rem 2rem;
+        color: white;
+        text-align: center;
+    }
+
+    .job-profile-header h2 { font-weight: 700; }
+
+    .detail-section {
+        padding: 2.5rem;
+    }
+
+    .info-strip {
+        background: #f8f9fc;
+        padding: 1.25rem;
+        border-radius: 16px;
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .strip-item {
+        text-align: center;
+    }
+
+    .strip-item i {
+        color: var(--primary);
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .strip-item span {
+        font-weight: 700;
+        display: block;
+        color: var(--text-dark);
+    }
+
+    .strip-item small {
+        color: #adb5bd;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+    }
+
+    .contact-card-modern {
+        background: #fff;
+        border: 1px solid #edf2f7;
+        border-radius: 16px;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .employer-avatar-large {
+        width: 60px;
+        height: 60px;
+        background: rgba(78, 115, 223, 0.1);
+        color: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    .desc-body {
+        line-height: 1.7;
+        color: #4b5563;
+        white-space: pre-line;
+    }
+</style>
+
+<div class="detail-wrapper fade-in">
+    <div class="mb-4">
+        <a href="{% url 'dashboard' %}" class="btn btn-link text-decoration-none text-muted p-0">
+            <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="job-profile-card">
+        <div class="job-profile-header">
+            <h2 class="mb-2">{{ job.job_title }}</h2>
+            <p class="mb-0 opacity-75">Ref: #J-{{ job.id|stringformat:"04d" }}</p>
+        </div>
+
+        <div class="detail-section">
+            <div class="info-strip shadow-sm">
+                <div class="strip-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <small>Location</small>
+                    <span>{{ job.location }}</span>
+                </div>
+                <div class="strip-item">
+                    <i class="fas fa-wallet"></i>
+                    <small>Salary</small>
+                    <span>Ksh {{ job.offered_salary }}</span>
+                </div>
+            </div>
+
+            <h5 class="fw-bold mb-3">Description</h5>
+            <div class="desc-body mb-5">
+                {{ job.job_description }}
+            </div>
+
+            <h5 class="fw-bold mb-3">Employer Information</h5>
+            <div class="contact-card-modern shadow-sm">
+                <div class="employer-avatar-large me-4">
+                    {{ job.employer.user.username|slice:":1"|upper }}
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-1">{{ job.employer.user.username|title }}</h6>
+                    <p class="mb-0 text-muted"><i class="fas fa-phone-alt me-2"></i> {{ job.employer.phone }}</p>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
+
 {% endblock %}

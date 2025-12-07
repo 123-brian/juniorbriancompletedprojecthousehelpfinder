@@ -19,8 +19,11 @@ urlpatterns = [
     path('dashboard/', views.dashboard, name='dashboard'),
     path('view-verified-applicants/<int:job_id>/', views.view_verified_applicants, name='view_verified_applicants'),
     path('job/<int:job_id>/', views.job_detail, name='job_detail'),
+    path('about/', views.about, name='about'),
+    path('testimonials/', views.testimonials, name='testimonials'),
 
-
+    
+    
     path('apply-job/<int:job_id>/', views.apply_job, name='apply_job'),
     path('reject-job/<int:job_id>/', views.reject_job, name='reject_job'),
     path('verify-application/<int:application_id>/', views.verify_application, name='verify_application'),

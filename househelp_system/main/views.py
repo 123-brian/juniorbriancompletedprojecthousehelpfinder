@@ -71,6 +71,12 @@ def register(request, user_type):
     return render(request, 'main/register.html', {'user_type': user_type})
 
 
+def about(request):
+    return render(request, 'main/about.html')
+
+def testimonials(request):
+    return render(request, 'main/testimonials.html')
+
 
 
 def home(request):
@@ -107,6 +113,8 @@ def post_job(request):
             )
 
             messages.success(request, "✅ Job posted successfully!", extra_tags="success")
+
+
             return redirect('dashboard')
 
         except UserProfile.DoesNotExist:
@@ -486,6 +494,8 @@ def login(request):
              messages.error(request, "Invalid username or password. Please try again.")
             
     return render(request, "main/login.html")
+
+
 
 
 

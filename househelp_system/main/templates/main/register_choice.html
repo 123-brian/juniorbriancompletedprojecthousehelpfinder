@@ -1,31 +1,125 @@
 {% extends 'main/base.html' %}
 {% block content %}
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow-lg border-0 rounded-4">
-                <div class="card-body p-5 text-center">
-                    <h2 class="card-title fw-bold mb-4 text-primary">Choose Registration Type</h2>
-                    <p class="text-muted mb-4">Select your role to continue with the registration process.</p>
-                    
-                    <div class="d-grid gap-3">
-                        <a href="{% url 'register' 'manager' %}" class="btn btn-outline-primary btn-lg d-flex align-items-center justify-content-center">
-                            <i class="fas fa-user-tie me-2"></i> Register as Manager
+
+<style>
+    .choice-wrapper {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modern-card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        overflow: hidden;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    /* Column Styles */
+    .role-col {
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        text-decoration: none !important;
+        position: relative;
+    }
+
+    .role-employer {
+        background: linear-gradient(180deg, #f0f4ff 0%, #ffffff 100%);
+        border-right: 1px solid #f0f0f0;
+    }
+
+    .role-househelp {
+        background: linear-gradient(180deg, #f0fff4 0%, #ffffff 100%);
+    }
+
+    /* Hover Effects */
+    .role-col:hover {
+        transform: translateY(-5px);
+        background: white;
+        z-index: 2;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    }
+
+    .role-employer:hover i { color: var(--primary) !important; transform: scale(1.1); }
+    .role-househelp:hover i { color: #10b981 !important; transform: scale(1.1); }
+
+    .role-icon {
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-action {
+        padding: 0.6rem 2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        display: inline-block;
+        margin-top: 1.5rem;
+        transition: 0.3s;
+    }
+
+    .employer-btn { background: var(--primary); color: white; }
+    .househelp-btn { background: #10b981; color: white; }
+
+    @media (max-width: 768px) {
+        .role-employer { border-right: none; border-bottom: 1px solid #f0f0f0; }
+    }
+
+    /* Pulse for icons on active wait */
+    @keyframes subtlePulse {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(1.05); opacity: 0.8; }
+    }
+    .role-col:hover .role-icon {
+        animation: subtlePulse 0.8s infinite alternate;
+    }
+</style>
+
+<div class="choice-wrapper py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="modern-card">
+                    <div class="text-center py-5 px-4 bg-white">
+                        <h2 class="fw-bold mb-2">Create Your Account</h2>
+                        <p class="text-muted mb-0">Join our community today. Which role describes you best?</p>
+                    </div>
+
+                    <div class="row g-0">
+                        <a href="{% url 'register' 'employer' %}" class="col-md-6 role-col role-employer p-5 text-center">
+                            <div class="role-icon" style="color: #4e73df;">
+                                <i class="fas fa-house-user"></i>
+                            </div>
+                            <h3 class="fw-bold text-dark mb-3">I'm an Employer</h3>
+                            <p class="text-muted px-lg-4">
+                                I need reliable domestic help for my household and want to browse verified profiles.
+                            </p>
+                            <span class="btn-action employer-btn">Find Help <i class="fas fa-arrow-right ms-2"></i></span>
                         </a>
-                        <a href="{% url 'register' 'employer' %}" class="btn btn-outline-primary btn-lg d-flex align-items-center justify-content-center">
-                            <i class="fas fa-user-cog me-2"></i> Register as Employer
-                        </a>
-                        <a href="{% url 'register' 'househelp' %}" class="btn btn-success btn-lg d-flex align-items-center justify-content-center">
-                            <i class="fas fa-hands-helping me-2"></i> Register as House Help
+
+                        <a href="{% url 'register' 'househelp' %}" class="col-md-6 role-col role-househelp p-5 text-center">
+                            <div class="role-icon" style="color: #10b981;">
+                                <i class="fas fa-hands-helping"></i>
+                            </div>
+                            <h3 class="fw-bold text-dark mb-3">I'm a Househelp</h3>
+                            <p class="text-muted px-lg-4">
+                                I am looking for domestic work opportunities and want to showcase my verified skills.
+                            </p>
+                            <span class="btn-action househelp-btn">Apply for Jobs <i class="fas fa-arrow-right ms-2"></i></span>
                         </a>
                     </div>
 
-                    <p class="text-center mt-4 text-muted">
-                        Already have an account? <a href="{% url 'login' %}" class="fw-bold text-decoration-none">Login</a>
-                    </p>
+                    <div class="text-center py-4 bg-light border-top">
+                        <p class="mb-0 text-muted small">
+                            Already have an account? 
+                            <a href="{% url 'login' %}" class="fw-bold text-primary text-decoration-none">Log in here</a>
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
 {% endblock %}

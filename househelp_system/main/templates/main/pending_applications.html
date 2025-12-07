@@ -1,18 +1,113 @@
-<ul class="list-group">
+<style>
+    /* modern Stream Container */
+    .app-stream {
+        background: transparent;
+        border: none;
+    }
+
+    /* Individual Verification Card */
+    .verify-card {
+        background: white;
+        border-radius: 16px;
+        padding: 1.25rem 1.5rem;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(0,0,0,0.05);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-decoration: none !important;
+    }
+
+    /* ✨ The Hover Effect */
+    .verify-card:hover {
+        transform: translateX(10px); /* Subtle shift right */
+        background-color: #f8faff; /* Pale primary blue tint */
+        border-color: var(--primary);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+
+    .applicant-avatar-sm {
+        width: 45px;
+        height: 45px;
+        background: rgba(78, 115, 223, 0.1);
+        color: var(--primary);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        margin-right: 1rem;
+    }
+
+    .job-context {
+        font-size: 0.85rem;
+        color: #6c757d;
+    }
+
+    .doc-link-pill {
+        font-size: 0.75rem;
+        background: #f1f3f5;
+        color: #495057;
+        padding: 2px 10px;
+        border-radius: 50px;
+        text-decoration: none;
+        margin-right: 5px;
+        transition: 0.2s;
+    }
+
+    .doc-link-pill:hover {
+        background: var(--primary);
+        color: white;
+    }
+
+    .action-btns {
+        display: flex;
+        gap: 8px;
+    }
+
+    .btn-verify-pill {
+        border-radius: 50px;
+        padding: 6px 16px;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+</style>
+
+<div class="app-stream">
     {% for application in pending_applications %}
-    <li class="list-group-item d-flex justify-content-between align-items-center">
-        <div>
-            <strong>Househelp:</strong> {{ application.househelp.user.username }} <br>
-            <strong>Applied for:</strong> {{ application.job.job_description }} <br>
-            <strong>Resume:</strong> <a href="{{ application.resume.url }}" target="_blank">View</a> <br>
-            <strong>Cover Letter:</strong> <a href="{{ application.coverletter.url }}" target="_blank">View</a> 
+    <div class="verify-card shadow-sm">
+        <div class="d-flex align-items-center">
+            <div class="applicant-avatar-sm">
+                {{ application.househelp.user.username|slice:":1"|upper }}
+            </div>
+            
+            <div>
+                <h6 class="fw-bold mb-0">{{ application.househelp.user.username|title }}</h6>
+                <p class="job-context mb-2">Applied for: <strong>{{ application.job.job_description|truncatechars:35 }}</strong></p>
+                <div class="d-flex">
+                    <a href="{{ application.resume.url }}" target="_blank" class="doc-link-pill">
+                        <i class="fas fa-file-pdf me-1"></i> Resume
+                    </a>
+                    <a href="{{ application.coverletter.url }}" target="_blank" class="doc-link-pill">
+                        <i class="fas fa-envelope-open-text me-1"></i> Letter
+                    </a>
+                </div>
+            </div>
         </div>
-        <div>
-            <a href="{% url 'verify_application' application.id %}" class="btn btn-success btn-sm">Verify</a>
-            <a href="{% url 'reject_application' application.id %}" class="btn btn-danger btn-sm">Reject</a>
+
+        <div class="action-btns">
+            <a href="{% url 'verify_application' application.id %}" class="btn btn-success btn-verify-pill">
+                <i class="fas fa-check"></i> Verify
+            </a>
+            <a href="{% url 'reject_application' application.id %}" class="btn btn-outline-danger btn-verify-pill">
+                <i class="fas fa-times"></i> Reject
+            </a>
         </div>
-    </li>
+    </div>
     {% empty %}
-    <li class="list-group-item">No pending applications.</li>
+    <div class="text-center py-5 bg-white rounded-4 border">
+        <p class="text-muted mb-0">No pending applications to review.</p>
+    </div>
     {% endfor %}
-</ul>
+</div>
